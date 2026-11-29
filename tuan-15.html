@@ -313,6 +313,10 @@ header.board .hbtn,.fhome{display:none!important}
 .tool:nth-child(2){background:var(--paper);border:2px solid var(--line)}
 .saybtn{box-shadow:0 4px 0 #1f7343}
 </style>
+<script>
+/* tự lấy bản mới 15 */
+const VER15='2026-11-29-3';try{if(location.protocol!=='file:')fetch('version-15.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{t=t.trim();if(t&&t!==VER15&&location.search.indexOf('v='+t)<0)location.replace(location.pathname+'?v='+encodeURIComponent(t))}).catch(()=>{})}catch(e){}
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -425,6 +429,7 @@ header.board .hbtn,.fhome{display:none!important}
   </section>
 </div>
 
+<p id="verTxt" style="text-align:center;opacity:.55;font-size:.75rem;margin:6px 0 90px">Bản cập nhật 2026-11-29-3</p>
 <!-- THỐNG KÊ -->
 <div class="modal" id="stats" onclick="if(event.target===this)closeStats()">
   <div class="mbox">
