@@ -241,6 +241,29 @@ tr.none td{color:var(--muted);opacity:.7}
 .geo .gl{font:800 21px "Baloo 2","Nunito",sans-serif;fill:var(--ink)}
 .scene .geo{flex:1 1 280px}
 .opt .geo{max-width:150px}
+
+/* ===== học từ vựng: nghe, đọc, nói, ghép chữ, điền, viết ===== */
+.vjhead{margin-top:14px;padding:10px 4px 0}.vjhead b{display:block;font:800 1.15rem var(--display)}.vjhead span{color:var(--muted);font-size:.9rem}
+.step.vjall{border-color:var(--good);background:#eefaf2}
+@media (prefers-color-scheme:dark){.step.vjall{background:#1f3a2c}}
+.vjpic{text-align:center;width:100%}.vjpic .pp{font-size:3.2rem;line-height:1.15}.vjpic .pp.sm{font-size:1.9rem}
+.vjpic .vv{font:800 1.3rem var(--display);margin-top:2px}.vjpic .ww{font:800 2.2rem var(--display)}.vjpic .sent{font:800 1.5rem/1.4 var(--display)}
+.vjblank{display:inline-block;min-width:90px;border-bottom:4px solid var(--sun);color:transparent}
+.vjop{font-size:2rem;line-height:1.15}.vjop.sm{font-size:1.2rem}.vjop.word{font:800 1.35rem var(--display)}
+.vjbox{grid-column:1/-1;display:flex;flex-direction:column;gap:12px;align-items:center}
+.vjbig{width:100%;min-height:76px;border-radius:18px;background:var(--rec);color:#fff;font:800 1.35rem var(--display);box-shadow:0 5px 0 #a82d3e}
+.vjbig.live{animation:pulse 1s infinite}
+.vjres{width:100%;text-align:center;font:800 1.3rem var(--display)}.vjres .ok{color:var(--good)}.vjres .no{color:var(--bad);text-decoration:underline wavy}
+.vjres .heard{font:700 .95rem var(--body);color:var(--muted);margin-top:4px}
+.row2{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.vjslots{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:flex-end}
+.vjs{width:34px;height:46px;border:3px solid var(--line);border-bottom-color:var(--sun);border-radius:10px;background:var(--paper);font:800 1.6rem/40px var(--display);text-align:center}
+.vjsp{width:14px}.vjfix{font:800 1.6rem/46px var(--display)}
+.vjtiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.vjt{width:52px;height:56px;border-radius:14px;background:var(--paper);border:2px solid var(--line);box-shadow:0 4px 0 var(--line);font:800 1.7rem var(--display)}
+.vjt:active{transform:translateY(3px);box-shadow:none}.vjt:disabled{opacity:.25}.vjt.no{animation:shake .4s;border-color:var(--bad);color:var(--bad)}
+.vjin{width:100%;min-height:60px;border-radius:16px;border:3px solid var(--line);padding:6px 14px;font:800 1.6rem var(--display);text-align:center;background:var(--paper);color:var(--ink)}
+.vjin:focus{outline:none;border-color:var(--sky)}
 </style>
 </head>
 <body>
@@ -477,7 +500,7 @@ const UNITQ=[{e:'🍚',en:'a bag of rice',vi:'một bao gạo',u:'kg'},{e:'🥛'
  {e:'💧',en:'water',vi:'nước',u:'l'},{e:'🧃',en:'juice',vi:'nước hoa quả',u:'l'},{e:'🎃',en:'a pumpkin',vi:'quả bí ngô',u:'kg'},{e:'🐷',en:'a pig',vi:'con lợn',u:'kg'},{e:'🍶',en:'fish sauce',vi:'nước mắm',u:'l'}];
 const WEEKS={
  15:{name:'📅 Tuần 15',sub:'Điểm & Đoạn thẳng · mới',vocab:VOCAB15,
-   how:'1. Xem <b>Thẻ lật</b>: point, line segment, form, draw, count…<br>2. Chơi <b>Point</b>, <b>Line segment</b>, <b>Subtract</b> rồi <b>Thử thách</b>.',
+   how:'1. Xem <b>Thẻ lật</b>: point, line segment, form, draw, count…<br>2. Chơi <b>Hành trình từ vựng</b> (Nghe, Đọc, Nói, Ghép chữ, Viết) ở cuối trang.<br>3. Chơi <b>Point</b>, <b>Line segment</b>, <b>Subtract</b> rồi <b>Thử thách</b>.',
    steps:[['learn','🃏','Thẻ lật','point, line segment, form, draw, count…','Bước 1'],
           ['pt15','📍','Point (điểm)','Đếm điểm · hai điểm nào tạo thành đoạn thẳng?',8],
           ['sg15','📏','Line segment','Nhận ra đoạn thẳng · đếm đoạn thẳng · ngôi sao',8],
@@ -652,6 +675,7 @@ function renderHome(){
   $('weeks').innerHTML=[15,14,13].map(w=>`<button class="lv ${w===week?'on':''}" onclick="setWeek(${w})">${WEEKS[w].name}<small>${WEEKS[w].sub}</small></button>`).join('');
   $('howTo').innerHTML=W.how;
   $('steps').innerHTML=W.steps.map(([m,ic,t,sub,tag])=>`<button class="step" onclick="${m==='learn'?"go('learn')":`startRound('${m}')`}"><span class="ic">${ic}</span><div><b>${t}</b><span>${sub}</span></div><span class="tag">${typeof tag==='number'?tag+' câu · '+LEVELS[level].name:tag}</span></button>`).join('');
+  $('steps').innerHTML+=vjMenu();
 }
 function setWeek(w){}
 function setLevel(l){level=l;store(LVKEY,l);renderHome()}
@@ -735,20 +759,20 @@ function resetSayBtn(){const b=$('sayBtn');if(!b)return;b.classList.remove('live
 async function sayCheck(){
   if(!SR){toast('Máy này chưa chấm điểm được – con mở bằng Chrome hoặc Safari mới nhé');return}
   if(sayRecog){stopSayCheck();return}
-  if(!(await keepMic()))return;if(sayRecog)return;
+  if(!(await vjMic()))return;if(sayRecog)return;
   stopRec();try{player.pause()}catch(e){}try{speechSynthesis.cancel()}catch(e){}sayId++;
   const tg=sayTarget(),tWords=sayTokens(tg.text);
-  sayRecog=new SR();sayRecog.lang='en-US';sayRecog.maxAlternatives=5;sayRecog.interimResults=false;
+  sayRecog=new SR();sayRecog.lang='en-US';sayRecog.maxAlternatives=5;sayRecog.interimResults=true;
   const b=$('sayBtn');b.classList.add('live');b.innerHTML='👂 Con đọc đi: “<b>'+tg.show+'</b>”';
   let got=false;
-  sayRecog.onresult=e=>{got=true;
-    const alts=[...e.results[0]].map(a=>a.transcript);
+  sayRecog.onresult=e=>{if(got)return;const rs=e.results[e.results.length-1];
+    const alts=[...rs].map(a=>a.transcript);
     let best=null;
     alts.forEach(a=>{const h=sayTokens(a),m=sayMatch(tWords,h),okN=m.filter(Boolean).length;
       const extra=Math.max(0,h.length-tWords.length-2);           /* nói thừa quá nhiều thì trừ nhẹ */
       const sc=Math.max(0,okN/tWords.length-extra*0.05);
       if(!best||sc>best.sc)best={sc,m,txt:a}});
-    showSayResult(tg,tWords,best);
+    if(best.sc<.999&&!rs.isFinal)return;got=true;showSayResult(tg,tWords,best);try{sayRecog.abort()}catch(e){}
   };
   sayRecog.onerror=ev=>{if(ev&&ev.error==='not-allowed')toast('Con cho phép dùng micro nhé 🎙️');else if(ev&&ev.error!=='aborted')toast('Cô chưa nghe rõ, con đọc lại nhé 🙂')};
   sayRecog.onend=()=>{sayRecog=null;resetSayBtn();if(!got){}};
@@ -1007,7 +1031,118 @@ function qSubEq(L){const {a,b,c}=mkTake(L);
     doneKeys:['sub_subtract',`num${b}`,'sub_from',`num${a}`,'sub_youget',`num${c}`],ansSay:`Subtract ${b} from ${a}. You get ${c}.`,
     readTxt:`Subtract ${b} from ${a}. You get ${c}.<br>🇻🇳 Trừ ${b} từ ${a} là ${a} − ${b} = ${c}.`}}
 function uniq(gens){const seen=new Set();return gens.map(g=>{let q,t=0;do{q=g()}while(seen.has(q.say)&&t++<12);seen.add(q.say);return q})}
+/* ===== HỌC TỪ VỰNG: Nghe · Đọc · Chọn từ đúng · Ghép chữ · Nói · Điền từ · Viết ===== */
+const VJ=[
+ {k:'v_listen',ic:'👂',name:'Nghe',sub:'Nghe từ rồi chọn đúng hình'},
+ {k:'v_read',ic:'📖',name:'Đọc',sub:'Đọc từ và phiên âm, chọn nghĩa'},
+ {k:'v_pick',ic:'🔍',name:'Chọn từ đúng',sub:'Nghe rồi chọn từ viết đúng'},
+ {k:'v_build',ic:'🧩',name:'Ghép chữ',sub:'Bấm chữ cái theo đúng thứ tự'},
+ {k:'v_say',ic:'🗣️',name:'Nói',sub:'Nhìn hình, nói to cho cô nghe và chấm'},
+ {k:'v_fill',ic:'📝',name:'Điền từ',sub:'Chọn từ còn thiếu trong câu'},
+ {k:'v_write',ic:'✏️',name:'Viết',sub:'Nghe và gõ lại từ'}];
+const vjBase=v=>(v.say||v.en).replace(/\s*…\s*/g,' ').replace(/\s*\(.*?\)\s*/g,' ').replace(/\s+/g,' ').trim();
+const vjNorm=t=>String(t).toLowerCase().replace(/[^a-z0-9]/g,'');
+const vjPic=(v,showWord)=>`<div class="vjpic"><div class="pp${v.pic.length>5?' sm':''}">${v.pic}</div><div class="vv">${v.vi}</div>${showWord?`<div class="ww">${v.en}</div>`:''}</div>`;
+function vjQ(v,o){return Object.assign({custom:1,opts:[],ans:'ok',eq:`${v.en} = ${v.vi}`,doneKeys:['w_'+v.k,'_','ex_'+v.k],ansSay:`${vjBase(v)}. ${v.ex}`,
+  readTxt:`<b>${v.en}</b> = ${v.vi}<br>${v.ex}<br>🇻🇳 ${v.exvi}`},o)}
+let vjSR=null;
+/* nghe giọng nhanh: nhả micro đang giữ (máy điện thoại bị chậm khi 2 chỗ cùng dùng micro) */
+async function vjMic(){if(location.protocol==='file:')return keepMic();try{if(recStream){recStream.getTracks().forEach(t=>t.stop());recStream=null}}catch(e){}return true}
+function vjStopSR(){try{if(vjSR)vjSR.abort()}catch(e){}vjSR=null}
+function vjCorrect(){$('opts').querySelectorAll('input,button').forEach(b=>b.disabled=true);vjStopSR();answer(null,cur.qs[cur.i].ans)}
+function vjWrong(msg){if(cur.done)return;cur.first=false;sndNO();$('fb').innerHTML='🙈 Try again!<small>'+msg+'</small>';$('fb').style.color='var(--bad)';sayKeys(['tryagain'],'Try again!')}
+
+/* 1. Nghe: nghe từ, chọn đúng hình */
+function vjListen(v,VOC){const o=shuffle(VOC.filter(x=>x!==v&&x.pic!==v.pic)).slice(0,2);const all=shuffle([v,...o]);
+  return vjQ(v,{kind:'txt',label:'👂 NGHE VÀ CHỌN HÌNH',say:'Listen. Pick the picture.',vi:'Nghe rồi bấm vào hình đúng nhé!',keys:['w_'+v.k],html:'<div style="font-size:3.2rem">👂🔊</div>',
+    opts:all.map(x=>x.pic),optShow:all.map(x=>`<span class="vjop${x.pic.length>5?' sm':''}">${x.pic}</span>`),ans:v.pic})}
+/* 2. Đọc: nhìn chữ + phiên âm, nghe mẫu, chọn nghĩa */
+function vjRead(v,VOC){const all=shuffle([v,...shuffle(VOC.filter(x=>x!==v&&x.vi!==v.vi)).slice(0,2)]);
+  return vjQ(v,{kind:'txt',label:'📖 ĐỌC VÀ CHỌN NGHĨA',say:'Read the word. What does it mean?',vi:'Đọc từ, nghe giọng mẫu rồi chọn nghĩa tiếng Việt đúng nhé!',keys:['w_'+v.k],
+    html:`<div class="vjpic"><div class="ww">${v.en}</div><div style="font-family:var(--ipa);color:var(--muted);font-size:1.2rem;margin-top:4px">${v.ipa}</div></div>`,
+    opts:all.map(x=>x.vi),ans:v.vi})}
+/* 3. Chọn từ đúng: nghe, chọn 1 trong 2 (từ kia thừa 1 chữ cái) */
+function vjPick(v){const base=vjBase(v);const idx=[];for(let i=1;i<base.length;i++)if(/[a-z]/i.test(base[i])&&/[a-z]/i.test(base[i-1]))idx.push(i);
+  let wrong=base,g=0;const abc='aeioulnrstdmpbk';
+  while(wrong===base&&g++<80&&idx.length){const p=pick(idx),c=abc[rnd(0,abc.length-1)];if(c===base[p-1].toLowerCase()||c===base[p].toLowerCase())continue;wrong=base.slice(0,p)+c+base.slice(p)}
+  if(wrong===base)wrong=base+'e';
+  const o=shuffle([base,wrong]);
+  return vjQ(v,{kind:'txt',label:'🔍 CHỌN TỪ ĐÚNG',say:'Listen. Which word is spelled correctly?',vi:'Nghe rồi chọn từ viết đúng nhé! Từ kia bị thừa một chữ cái.',keys:['w_'+v.k],
+    html:vjPic(v,false),opts:o,ans:base,optShow:o.map(x=>`<span class="vjop word">${x}</span>`)})}
+/* 4. Ghép chữ: bấm chữ cái đúng thứ tự */
+function vjBuild(v){const base=vjBase(v);
+  return vjQ(v,{kind:'build',label:'🧩 GHÉP CHỮ',say:'Spell the word.',vi:'Bấm các chữ cái theo đúng thứ tự để ghép thành từ nhé!',keys:['w_'+v.k],html:vjPic(v,false),
+    render:q=>{const chars=base.split(''),need=chars.filter(c=>/[a-z]/i.test(c)).map(c=>c.toLowerCase());let pos=0;
+      const tiles=shuffle(need.map((c,i)=>({c,i})));
+      const slots=chars.map(c=>/[a-z]/i.test(c)?'<span class="vjs"></span>':(c===' '?'<span class="vjsp"></span>':`<span class="vjfix">${c}</span>`)).join('');
+      $('opts').innerHTML=`<div class="vjbox"><div class="vjslots">${slots}</div><div class="vjtiles">${tiles.map(t=>`<button class="vjt" data-i="${t.i}">${t.c}</button>`).join('')}</div></div>`;
+      const sl=[...$('opts').querySelectorAll('.vjs')];
+      $('opts').querySelectorAll('.vjt').forEach(b=>b.onclick=()=>{if(cur.done||pos>=need.length)return;
+        if(b.textContent===need[pos]){sl[pos].textContent=b.textContent;b.disabled=true;pos++;sndTick();if(pos===need.length)vjCorrect()}
+        else{b.classList.add('no');setTimeout(()=>b.classList.remove('no'),420);vjWrong('Chưa đúng chữ này, con thử chữ khác nhé')}})}})}
+/* 5. Nói: nhìn hình, nói to, máy nghe và chấm */
+function vjSayQ(v){const base=vjBase(v);
+  return vjQ(v,{kind:'say',label:'🗣️ NÓI',say:'Say it aloud!',vi:'Nhìn hình, rồi nói to từ tiếng Anh cho cô nghe nhé!',keys:[],html:vjPic(v,false),
+    render:q=>{vjStopSR();
+      $('opts').innerHTML=`<div class="vjbox"><button class="vjbig" id="vjMic">🎙️ Bấm rồi nói to</button><div class="vjres" id="vjRes"></div><div class="row2"><button class="btn ghost" id="vjHear">🔊 Nghe giọng mẫu</button><button class="btn ghost" id="vjSlow">🐢 Chậm</button><button class="btn ghost" id="vjSkip" style="display:none">✔ Con nói rồi</button></div></div>`;
+      const res=$('vjRes'),mic=$('vjMic'),tg=sayTokens(base);let tries=0;
+      $('vjHear').onclick=()=>sayKeys(['w_'+v.k],base);$('vjSlow').onclick=()=>sayKeys(['w_'+v.k],base,true);
+      $('vjSkip').onclick=()=>{cur.first=false;vjCorrect()};
+      if(!SR){mic.style.display='none';res.innerHTML='<span style="font:700 1rem var(--body);color:var(--muted)">Máy này chưa chấm được giọng. Con nghe giọng mẫu, nói to, rồi bấm “Con nói rồi”.</span>';$('vjSkip').style.display='';return}
+      mic.onclick=async()=>{if(cur.done)return;
+        if(vjSR){vjStopSR();mic.classList.remove('live');mic.innerHTML='🎙️ Bấm rồi nói to';return}
+        if(!(await vjMic()))return;if(vjSR)return;
+        try{player.pause()}catch(e){}sayId++;try{speechSynthesis.cancel()}catch(e){}
+        const r=new SR();vjSR=r;r.lang='en-US';r.maxAlternatives=5;r.interimResults=true;let got=false;
+        mic.classList.add('live');mic.innerHTML='👂 Con nói đi: “'+base+'”';
+        r.onresult=e=>{if(cur.qs[cur.i]!==q||cur.done||got)return;
+          const rs=e.results[e.results.length-1];const alts=[...rs].map(a=>a.transcript);let best=null;
+          alts.forEach(a=>{const h=sayTokens(a),m=sayMatch(tg,h),n=m.filter(Boolean).length;if(!best||n>best.n)best={n,m,txt:a}});
+          const hit=best.m.every(Boolean);if(!hit&&!rs.isFinal)return;got=true;
+          res.innerHTML=tg.map((w,i)=>`<span class="${best.m[i]?'ok':'no'}">${w}</span>`).join(' ')+`<div class="heard">Cô nghe con nói: “${best.txt}”</div>`;
+          if(hit)vjCorrect();
+          else{tries++;vjWrong(best.n?'Gần đúng rồi! Nghe giọng mẫu rồi nói lại nhé':'Cô chưa nghe ra, con nói to và rõ hơn nhé');if(tries>=2)$('vjSkip').style.display=''}};
+        r.onerror=ev=>{if(ev&&ev.error==='not-allowed')toast('Con cho phép dùng micro nhé 🎙️');else if(ev&&ev.error!=='aborted'&&ev.error!=='no-speech')toast('Cô chưa nghe rõ, con nói lại nhé 🙂')};
+        r.onend=()=>{if(vjSR===r)vjSR=null;mic.classList.remove('live');mic.innerHTML='🎙️ Bấm rồi nói to';if(!got&&!cur.done){tries++;if(tries>=2)$('vjSkip').style.display=''}};
+        try{r.start()}catch(e){vjSR=null;mic.classList.remove('live')}}}})}
+/* 6. Điền từ: chọn từ còn thiếu trong câu mẫu */
+const vjFillRe=v=>{const c=v.en.split('…')[0].replace(/\(.*?\)/g,'').trim();
+  return{c:c.toLowerCase(),m:new RegExp('(^|[^A-Za-z])('+c.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')(?![A-Za-z])','i')}};
+function vjFill(v,VOC){const f=vjFillRe(v),m=v.ex.match(f.m);if(!m)return null;
+  const st=m.index+m[1].length,sent=v.ex.slice(0,st)+'<span class="vjblank">______</span>'+v.ex.slice(st+m[2].length);
+  const others=shuffle(VOC.filter(x=>x!==v)).map(x=>vjFillRe(x).c).filter((c,i,a)=>c!==f.c&&a.indexOf(c)===i).slice(0,2);
+  const all=shuffle([f.c,...others]);
+  return vjQ(v,{kind:'txt',label:'📝 ĐIỀN TỪ',say:'Fill in the blank.',vi:'Chọn từ còn thiếu trong câu nhé!',keys:[],
+    html:`<div class="vjpic"><div class="sent">${sent}</div><div class="muted" style="margin-top:6px">🇻🇳 ${v.exvi}</div></div>`,
+    opts:all,optShow:all.map(o=>`<span class="vjop word">${st===0?o[0].toUpperCase()+o.slice(1):o}</span>`),ans:f.c})}
+/* 7. Viết: nghe và gõ lại từ */
+function vjWrite(v){const base=vjBase(v);
+  return vjQ(v,{kind:'type',label:'✏️ VIẾT',say:'Listen and write the word.',vi:'Nghe rồi gõ lại từ tiếng Anh nhé!',keys:['w_'+v.k],
+    html:`<div class="vjpic"><div class="pp${v.pic.length>5?' sm':''}">${v.pic}</div><div class="vv">${v.vi}</div><div style="font-family:var(--ipa);color:var(--muted)">${v.ipa}</div></div>`,
+    render:q=>{
+      $('opts').innerHTML=`<div class="vjbox"><input class="vjin" id="vjIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="gõ từ ở đây"><div class="row2"><button class="btn green" id="vjChk">Kiểm tra</button><button class="btn ghost" id="vjHint">💡 Gợi ý</button><button class="btn ghost" id="vjSlow">🐢 Nghe chậm</button></div></div>`;
+      let tries=0,hints=0;const inp=$('vjIn');
+      $('vjSlow').onclick=()=>sayKeys(['w_'+v.k],base,true);
+      $('vjHint').onclick=()=>{hints++;cur.first=false;inp.value=base.slice(0,Math.min(base.length,hints+1));inp.focus()};
+      const chk=()=>{if(cur.done)return;const val=vjNorm(inp.value);if(!val){toast('Con gõ từ vào ô nhé ✏️');return}
+        if(val===vjNorm(base))vjCorrect();
+        else{tries++;if(tries>=2){vjWrong('Từ đúng là: '+base+'. Con gõ lại nhé!');inp.value=''}else vjWrong('Gần đúng rồi, nghe lại và sửa nhé!')}};
+      $('vjChk').onclick=chk;inp.onkeydown=e=>{if(e.key==='Enter')chk()};
+      setTimeout(()=>{if(!cur.done&&cur.qs[cur.i]===q)inp.focus()},500)}})}
+/* tạo bài: mỗi chặng tối đa 10 từ; cả hành trình = 7 chặng x 2 từ */
+function vjRound(mode){const VOC=curVocab();
+  const gens={v_listen:vjListen,v_read:vjRead,v_pick:vjPick,v_build:vjBuild,v_say:vjSayQ,v_fill:vjFill,v_write:vjWrite};
+  if(mode!=='v_all'){const g=gens[mode],out=[];for(const v of shuffle(VOC)){const q=g(v,VOC);if(q)out.push(q);if(out.length>=10)break}return out}
+  const out=[],pool=shuffle(VOC);let p=0;
+  VJ.forEach(s=>{const g=gens[s.k];let n=0,guard=0;while(n<2&&guard++<VOC.length*2){const v=pool[p++%pool.length],q=g(v,VOC);if(q){out.push(q);n++}}});
+  return out}
+function vjMenu(){const VOC=curVocab(),nFill=Math.min(10,VOC.filter(v=>v.ex.match(vjFillRe(v).m)).length);
+  return `<div class="vjhead"><b>🎓 Học từ vựng: Nghe · Nói · Đọc · Viết</b><span>Luyện đủ 4 kỹ năng với từ mới của tuần này</span></div>
+  <button class="step vjall" onclick="startRound('v_all')"><span class="ic">🚀</span><div><b>Chơi cả hành trình</b><span>7 chặng, mỗi chặng 2 từ: Nghe, Đọc, Chọn từ, Ghép chữ, Nói, Điền, Viết</span></div><span class="tag">14 câu</span></button>`
+  +VJ.map(s=>`<button class="step" onclick="startRound('${s.k}')"><span class="ic">${s.ic}</span><div><b>${s.name}</b><span>${s.sub}</span></div><span class="tag">${s.k==='v_fill'?nFill:Math.min(10,VOC.length)} câu</span></button>`).join('')}
+
 function makeRound(mode,L){
+  if(/^v_/.test(mode))return vjRound(mode);
   if(mode==='kg')return shuffle(uniq([()=>qTotal(L,'kg'),()=>qTotal(L,'kg'),()=>qTotal(L,'kg'),()=>qTotal(L,'kg'),()=>qCompare(L,'kg'),()=>qCompare(L,'kg'),()=>qCompare(L,'kg'),()=>qCompare3(L)]));
   if(mode==='l')return shuffle(uniq([()=>qTotal(L,'l'),()=>qTotal(L,'l'),()=>qTotal(L,'l'),()=>qTotal(L,'l'),()=>qCompare(L,'l'),()=>qCompare(L,'l'),()=>qCompare(L,'l'),qUnit]));
   if(mode==='mix14')return shuffle(uniq([()=>qTotal(L,'kg'),()=>qTotal(L,'kg'),()=>qTotal(L,'l'),()=>qMore(L),()=>qCompare(L,'kg'),()=>qCompare3(L),()=>qCompare(L,'l'),qUnit,qUnit,qMeaning14]));
@@ -1022,7 +1157,7 @@ function makeRound(mode,L){
 
 /* ============ chơi ============ */
 let cur={mode:'mix',level:1,qs:[],i:0,score:0,first:true,done:false,res:[],redo:false};
-function begin(mode,qs,isRedo){cur={mode,level:isRedo?cur.level:level,qs,i:0,score:0,first:true,done:false,res:[],redo:!!isRedo,t0:Date.now(),tl:tLimit};go('play');updPaceBtn();showQ()}
+function begin(mode,qs,isRedo){cur={mode,level:isRedo?cur.level:level,qs,i:0,score:0,first:true,done:false,res:[],redo:!!isRedo,t0:Date.now(),tl:/^v_/.test(mode)?0:tLimit};go('play');updPaceBtn();showQ()}
 function startRound(mode){begin(mode,makeRound(mode,level),false)}
 function redo(onlyWrong){const qs=onlyWrong?cur.qs.filter((q,i)=>cur.res[i]!=='ok'):cur.qs;if(!qs.length){toast('Con làm đúng hết rồi! 🎉');return}
   begin(cur.mode,shuffle(qs),true)}
@@ -1083,13 +1218,14 @@ function sceneHTML(q){
 function showQ(){
   const q=cur.qs[cur.i],n=cur.qs.length;cur.first=true;cur.done=false;
   $('qNo').textContent=`${cur.i+1} / ${n}`;$('barFill').style.width=(cur.i/n*100)+'%';$('scoreNow').textContent=cur.score+' ⭐';
-  $('qType').textContent=q.label+' · '+LEVELS[cur.level].name;$('qSay').innerHTML=hl(q.say);
+  $('qType').textContent=q.label+(/^v_/.test(cur.mode)?'':' · '+LEVELS[cur.level].name);$('qSay').innerHTML=hl(q.say);
   $('scene').innerHTML=sceneHTML(q);
   $('opts').innerHTML=q.opts.map((o,i)=>{
     if(q.kind==='num')return `<button class="opt" data-i="${i}">${o}${q.unit?' '+q.unit:''}<small>${EN(o)}</small><small class="ov">${VN(o)}</small></button>`;
     if(q.kind==='sign')return `<button class="opt" data-i="${i}" style="font-size:3rem;color:${o==='+'?'var(--good)':'var(--bad)'}">${o}<small>${o==='+'?'plus · cộng':'minus · trừ'}</small></button>`;
     return `<button class="opt txt" data-i="${i}">${q.optShow?q.optShow[i]:o}${q.optVi?`<small class="ov">${q.optVi[i]}</small>`:''}</button>`}).join('');
   $('opts').querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(b,q.opts[+b.dataset.i]));
+  vjStopSR();if(q.render)q.render(q);
   $('micBtn').style.display=(q.kind==='num'&&SR)?'':'none';
   $('fb').innerHTML='';$('fbEq').style.display='none';$('btnNext').style.display='none';$('btnRe').style.display='none';cur.ansKeys=null;
   applyVi();
@@ -1147,7 +1283,7 @@ function finish(){
   $('rList').innerHTML=cur.qs.map((q,i)=>{const r=cur.res[i];const ic=r==='ok'?'✅':r==='time'?'⏰':'🔁';
     const tip=r==='ok'?'':r==='time'?' <span class="muted">(hết giờ)</span>':' <span class="muted">(chọn sai trước)</span>';
     return `<div>${ic} Câu ${i+1}${tip}<b>${q.eq||q.ans}</b></div>`}).join('');
-  $('btnUp').style.display=(st===3&&cur.level<3)?'':'none';
+  $('btnUp').style.display=(st===3&&cur.level<3&&!/^v_/.test(cur.mode))?'':'none';
   cur.pt=pt;cur.sec=sec;
   go('result');confetti(st*14+6);sayKeys([st===3?'amazing':st===2?'goodjob':'keeptrying'],'Good job!');
   record({c:user.code,t:Date.now(),m:cur.mode+(cur.redo?'-lamlai':''),l:cur.level,s,n,p:pt,sec,tl:cur.tl});
