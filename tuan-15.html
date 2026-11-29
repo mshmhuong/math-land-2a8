@@ -264,16 +264,65 @@ tr.none td{color:var(--muted);opacity:.7}
 .vjt:active{transform:translateY(3px);box-shadow:none}.vjt:disabled{opacity:.25}.vjt.no{animation:shake .4s;border-color:var(--bad);color:var(--bad)}
 .vjin{width:100%;min-height:60px;border-radius:16px;border:3px solid var(--line);padding:6px 14px;font:800 1.6rem var(--display);text-align:center;background:var(--paper);color:var(--ink)}
 .vjin:focus{outline:none;border-color:var(--sky)}
+
+/* ===== giao diện giống Học tiếng Anh theo tuần (Góc Bảng) ===== */
+header.board{padding:14px 18px;flex-wrap:nowrap}
+header.board h1{font-size:1.55rem;min-width:0}
+header.board h1 small{margin-top:4px}
+.starbox{display:flex;align-items:center;gap:6px;font:800 1.5rem var(--display);white-space:nowrap}
+header.board .hbtn,.fhome{display:none!important}
+.label{font-weight:800;font-size:.85rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-top:16px}
+.hello+.label{margin-top:12px}
+.tip{color:var(--muted);font-size:1.02rem;line-height:1.55;margin-top:6px}
+.gbnav{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:8px;margin-top:14px;padding-bottom:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.gbnav::-webkit-scrollbar{display:none}.gbnav .chip{flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{background:var(--soft);border:2px solid var(--line);border-radius:999px;padding:9px 16px;font:800 1rem var(--body);min-height:48px;color:var(--ink);display:inline-flex;align-items:center;gap:8px}
+.chip:active{transform:translateY(2px)}
+.chip.on{background:var(--sun);border-color:var(--sun);color:#2a1e00}
+.chip.homec{background:var(--paper)}
+.bigrow{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.bigbtn{min-height:74px;border-radius:18px;font:800 1.2rem var(--body);background:var(--paper);border:3px solid var(--line);color:var(--ink);padding:8px 12px;display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;line-height:1.2}
+.bigbtn.go{background:var(--sun);border-color:var(--sun);color:#2a1e00}
+.bigbtn:active{transform:translateY(3px)}
+.rowbtn{width:100%;min-height:56px;margin-top:12px;border-radius:16px;background:var(--paper);border:3px solid var(--line);font:800 1.1rem var(--body);color:var(--ink)}
+.wgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.wmini{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:12px;text-align:left;display:block;width:100%}
+.wmini .wp{height:112px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:2.8rem;line-height:1.1;text-align:center;padding:4px}
+.wmini .wp.sm{font-size:1.25rem;font-weight:800;font-family:var(--display)}
+.wmini b{display:block;font:800 1.35rem var(--display);margin-top:8px;line-height:1.15}
+.wmini .ip{display:block;color:var(--sky);font-family:var(--ipa);font-size:.92rem;margin-top:2px}
+.wmini .vv{display:block;color:var(--muted);font-size:.95rem;margin-top:2px}
+.wmini:nth-child(5n+1) .wp{background:#ffe6d5}.wmini:nth-child(5n+2) .wp{background:#ffe0ea}.wmini:nth-child(5n+3) .wp{background:#dfeeff}.wmini:nth-child(5n+4) .wp{background:#e0f5e4}.wmini:nth-child(5n) .wp{background:#fff2c4}
+@media (prefers-color-scheme:dark){.wmini .wp{filter:brightness(.82)}}
+/* màn chơi: một thẻ trắng, câu hỏi không còn khung bảng đen */
+.pcard{padding:16px}
+.pcard .q{background:none;border:0;border-radius:0;padding:0;margin:0;color:var(--ink)}
+.pcard .q .qtype{opacity:1;color:var(--muted);font-weight:800;font-size:.85rem;letter-spacing:.09em;text-transform:uppercase}
+.pcard .q .say{color:var(--ink);margin-top:6px}
+.pcard .q .vi{border-top:2px dashed var(--line);color:var(--muted);opacity:1}
+.pcard .q .sp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;justify-content:stretch}
+.pcard .q .sp button{width:auto;height:auto;min-height:56px;border-radius:14px;font:800 1.08rem var(--body);padding:10px 12px;background:var(--paper);border:2px solid var(--line);color:var(--ink);box-shadow:0 4px 0 var(--line)}
+.pcard .q .sp .txtb{background:var(--sky);border-color:var(--sky);color:#fff;box-shadow:0 4px 0 #2459a0}
+.pcard .k-have{color:#1f6fc4}.pcard .k-add{color:#1b8a4a}.pcard .k-take{color:#d0443f}.pcard .k-q{color:#b7791f}.pcard .k-u{color:#b7791f}.pcard .k-cmp{color:#b0399a}
+@media (prefers-color-scheme:dark){.pcard .k-have{color:#9fd0ff}.pcard .k-add{color:#8ff0b2}.pcard .k-take{color:#ffb0b2}.pcard .k-q,.pcard .k-u{color:#ffd66b}.pcard .k-cmp{color:#ffb0f0}}
+.pcard .scene{margin-top:12px;border:0;background:var(--soft);box-shadow:none}
+.pcard .vitoggle,.pcard .paceb{margin-top:8px}
+.pcard .opt{box-shadow:0 4px 0 var(--line)}
+/* thẻ lật: nút nghe màu xanh như Góc Bảng */
+.tool:first-child{background:var(--sky);color:#fff}
+.tool:nth-child(2){background:var(--paper);border:2px solid var(--line)}
+.saybtn{box-shadow:0 4px 0 #1f7343}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="board">
-    <h1>Math Land 🧮<small>Tuần 15 · Điểm & Đoạn thẳng · Lớp 2A8</small></h1>
-    <button class="hbtn" onclick="openStats()">📊 Thống kê</button>
-    <button class="hbtn homeb" id="btnHome" style="display:none" onclick="go('home')">🏠 Trang chủ</button>
-    <button class="hbtn" id="btnOut" style="display:none" onclick="logout()">🔄 Đổi bạn</button>
+    <div><h1>Math Land · Tuần 15<small>Điểm &amp; Đoạn thẳng · 30/11–04/12/2026 · lớp 2A8</small></h1></div>
+    <div class="starbox" id="starBox">⭐ 0</div>
+    <button class="hbtn homeb" id="btnHome" style="display:none" onclick="go('home')">🏠</button>
+    <button class="hbtn" id="btnOut" style="display:none" onclick="logout()">🔄</button>
   </header>
+  <nav class="gbnav" id="gbNav" style="display:none"></nav>
 
   <!-- ĐĂNG NHẬP -->
   <section class="screen on" id="login">
@@ -289,27 +338,26 @@ tr.none td{color:var(--muted);opacity:.7}
 
   <!-- TRANG CHỦ -->
   <section class="screen" id="home">
-    <div class="card">
+    <div class="card" id="mainCard">
       <div class="hello"><div class="ava" id="ava">🦊</div>
         <div><h2 class="t" id="helloName">Hello!</h2><p class="muted" style="font-size:.95rem">Hôm nay mình học toán bằng tiếng Anh nhé!</p></div>
         <div class="me">Sao của con<b id="myStars">0 ⭐</b><span id="myTimes">0 lượt</span></div></div>
+      <div class="label">Cách học nhanh nhất</div>
+      <p class="tip" id="howTo"></p>
+      <div id="steps"></div>
     </div>
     <div class="card" style="display:none"><div class="weeks" id="weeks"></div></div>
     <div class="card">
-      <b>CHỌN MỨC ĐỘ</b> <span class="muted" style="font-size:.9rem">– làm tốt mức dễ rồi lên mức khó nhé</span>
+      <div class="label">Chọn mức độ <span class="muted" style="text-transform:none;letter-spacing:0">– làm tốt mức dễ rồi lên mức khó nhé</span></div>
       <div class="levels" id="levels"></div>
     </div>
     <div class="card">
-      <b>CÀI ĐẶT</b>
+      <div class="label">Cài đặt</div>
       <div class="setrow"><b>🔊 Nhịp đọc</b><div class="seg" id="paceSeg"></div></div>
       <div class="setrow"><b>⏱️ Thời gian mỗi câu</b><div class="seg" id="timeSeg"></div></div>
-      <p class="muted" style="font-size:.85rem;margin-top:6px">Đồng hồ bắt đầu chạy sau khi đọc xong câu hỏi. Hết giờ thì câu đó không được sao.</p>
+      <p class="muted" style="font-size:.85rem;margin-top:6px">Đồng hồ bắt đầu chạy sau khi đọc xong câu hỏi. Hết giờ thì câu đó không được sao. Các bài Học từ vựng không hẹn giờ.</p>
     </div>
-    <div class="card">
-      <b>CÁCH HỌC NHANH NHẤT</b>
-      <p class="muted" style="font-size:.95rem" id="howTo"></p>
-      <div class="steps" id="steps"></div>
-    </div>
+    <div class="wgrid" id="wordGrid"></div>
   </section>
 
   <!-- THẺ LẬT -->
@@ -347,17 +395,19 @@ tr.none td{color:var(--muted);opacity:.7}
   <section class="screen" id="play">
     <div class="progress"><span id="qNo">1 / 8</span><div class="bar"><i id="barFill"></i></div><span id="scoreNow">0 ⭐</span><span class="tmr" id="tmr" style="display:none">⏱ 30</span></div>
     <div class="tbar" id="tbarW" style="display:none"><i id="tbar"></i></div>
+    <div class="card pcard">
     <div class="q">
       <div class="qtype" id="qType"></div>
       <div class="say" id="qSay"></div>
       <div class="vi" id="qVi"></div>
-      <div class="sp"><button class="txtb" onclick="speakQ(false)" title="Đọc lại câu hỏi">🔊 Đọc lại</button><button onclick="speakQ(true)" title="Nghe chậm">🐢</button></div>
+      <div class="sp"><button class="txtb" onclick="speakQ(false)" title="Nghe lại câu hỏi">🔊 Nghe lại</button><button onclick="speakQ(true)" title="Nghe chậm">🐢 Nghe chậm</button></div>
     </div>
     <button class="vitoggle" id="viToggle" onclick="toggleVi()"></button><button class="paceb" id="paceBtn" onclick="cyclePace()"></button>
     <div class="scene" id="scene"></div>
     <div class="opts" id="opts"></div>
     <button class="mic" id="micBtn" style="display:none" onclick="listenAnswer()">🎙️ Hoặc con <b>nói đáp án</b> bằng tiếng Anh</button>
     <div class="fbk"><div class="fb" id="fb"></div><div class="eq" id="fbEq" style="display:none"></div><button class="btn reread" id="btnRe" style="display:none" onclick="rereadAns()">🔊 Đọc lại</button><button class="btn green" id="btnNext" style="display:none" onclick="nextQ()">Next ➜</button></div>
+    </div>
   </section>
 
   <!-- KẾT QUẢ -->
@@ -500,7 +550,7 @@ const UNITQ=[{e:'🍚',en:'a bag of rice',vi:'một bao gạo',u:'kg'},{e:'🥛'
  {e:'💧',en:'water',vi:'nước',u:'l'},{e:'🧃',en:'juice',vi:'nước hoa quả',u:'l'},{e:'🎃',en:'a pumpkin',vi:'quả bí ngô',u:'kg'},{e:'🐷',en:'a pig',vi:'con lợn',u:'kg'},{e:'🍶',en:'fish sauce',vi:'nước mắm',u:'l'}];
 const WEEKS={
  15:{name:'📅 Tuần 15',sub:'Điểm & Đoạn thẳng · mới',vocab:VOCAB15,
-   how:'1. Xem <b>Thẻ lật</b>: point, line segment, form, draw, count…<br>2. Chơi <b>Hành trình từ vựng</b> (Nghe, Đọc, Nói, Ghép chữ, Viết) ở cuối trang.<br>3. Chơi <b>Point</b>, <b>Line segment</b>, <b>Subtract</b> rồi <b>Thử thách</b>.',
+   how:'1. <b>Thẻ lật</b>: nhìn hình, đoán nghĩa, chạm để lật thẻ. Thu âm và nghe lại giọng mình.<br>2. <b>Chơi cả hành trình</b>: 7 chặng từ Nghe đến Viết. Sau đó chơi toán: Point, Line segment, Subtract và Thử thách.',
    steps:[['learn','🃏','Thẻ lật','point, line segment, form, draw, count…','Bước 1'],
           ['pt15','📍','Point (điểm)','Đếm điểm · hai điểm nào tạo thành đoạn thẳng?',8],
           ['sg15','📏','Line segment','Nhận ra đoạn thẳng · đếm đoạn thẳng · ngôi sao',8],
@@ -660,6 +710,7 @@ function go(id){
   $('btnOut').style.display=id==='login'?'none':'';
   if(id==='home')renderHome();
   if(id==='learn')renderLearn();
+  gbNav(id);
   window.scrollTo({top:0,behavior:'smooth'});
 }
 function renderHome(){
@@ -674,8 +725,7 @@ function renderHome(){
   const W=WEEKS[week];
   $('weeks').innerHTML=[15,14,13].map(w=>`<button class="lv ${w===week?'on':''}" onclick="setWeek(${w})">${WEEKS[w].name}<small>${WEEKS[w].sub}</small></button>`).join('');
   $('howTo').innerHTML=W.how;
-  $('steps').innerHTML=W.steps.map(([m,ic,t,sub,tag])=>`<button class="step" onclick="${m==='learn'?"go('learn')":`startRound('${m}')`}"><span class="ic">${ic}</span><div><b>${t}</b><span>${sub}</span></div><span class="tag">${typeof tag==='number'?tag+' câu · '+LEVELS[level].name:tag}</span></button>`).join('');
-  $('steps').innerHTML+=vjMenu();
+  $('steps').innerHTML=gbHome();$('starBox').textContent='⭐ '+mine.reduce((a,r)=>a+(+r.s||0),0);
 }
 function setWeek(w){}
 function setLevel(l){level=l;store(LVKEY,l);renderHome()}
@@ -1141,6 +1191,33 @@ function vjMenu(){const VOC=curVocab(),nFill=Math.min(10,VOC.filter(v=>v.ex.matc
   <button class="step vjall" onclick="startRound('v_all')"><span class="ic">🚀</span><div><b>Chơi cả hành trình</b><span>7 chặng, mỗi chặng 2 từ: Nghe, Đọc, Chọn từ, Ghép chữ, Nói, Điền, Viết</span></div><span class="tag">14 câu</span></button>`
   +VJ.map(s=>`<button class="step" onclick="startRound('${s.k}')"><span class="ic">${s.ic}</span><div><b>${s.name}</b><span>${s.sub}</span></div><span class="tag">${s.k==='v_fill'?nFill:Math.min(10,VOC.length)} câu</span></button>`).join('')}
 
+
+/* ===== giao diện Góc Bảng: thanh chọn bài + trang chủ ===== */
+function gbChips(activeMode){
+  const W=WEEKS[week];
+  const vj=(typeof VJ!=='undefined'?VJ:[]).map(x=>`<button class="chip${x.k===activeMode?' on':''}" onclick="startRound('${x.k}')">${x.ic} ${x.name}</button>`).join('');
+  const mt=W.steps.filter(x=>x[0]!=='learn').map(x=>`<button class="chip${x[0]===activeMode?' on':''}" onclick="startRound('${x[0]}')">${x[1]} ${x[2].replace(/ \(.*\)/,'')}</button>`).join('');
+  return {vj,mt};
+}
+function gbNav(id){
+  const nav=$('gbNav');if(!nav)return;
+  if(id!=='play'&&id!=='learn'){nav.style.display='none';return}
+  const am=id==='play'&&cur?cur.mode:'';const c=gbChips(am);
+  nav.innerHTML=`<button class="chip homec" onclick="go('home')">🏠 Trang đầu</button>${id==='learn'?'<button class="chip on" onclick="go(\'learn\')">🃏 Thẻ lật</button>':''}${c.vj}${c.mt}`;
+  nav.style.display='flex';
+  const on=nav.querySelector('.chip.on:not(.homec)');nav.scrollLeft=on?Math.max(0,on.offsetLeft-120):0;
+}
+function gbHome(){
+  const c=gbChips('');
+  const V=curVocab(),cols=V.length;
+  const grid=V.map((v,i)=>`<button class="wmini" onclick="ci=${i};go('learn')"><div class="wp${v.pic.length>5?' sm':''}">${v.pic}</div><b>${v.en}</b><span class="ip">${v.ipa}</span><span class="vv">${v.vi}</span></button>`).join('');
+  $('wordGrid').innerHTML=grid;
+  return `<div class="bigrow"><button class="bigbtn" onclick="go('learn')">🃏 Thẻ lật</button><button class="bigbtn go" onclick="startRound('v_all')">▶ Chơi cả hành trình</button></div>
+  <div class="label">Hoặc chơi từng phần: học từ vựng</div><div class="chips">${c.vj}</div>
+  <div class="label">Toán bằng tiếng Anh</div><div class="chips">${c.mt}</div>
+  <button class="rowbtn" onclick="openStats()">📊 Thống kê các bạn đã học</button>
+  <button class="rowbtn" onclick="logout()" style="margin-top:8px;min-height:48px;font-size:1rem">🔄 Đổi bạn</button>`;
+}
 function makeRound(mode,L){
   if(/^v_/.test(mode))return vjRound(mode);
   if(mode==='kg')return shuffle(uniq([()=>qTotal(L,'kg'),()=>qTotal(L,'kg'),()=>qTotal(L,'kg'),()=>qTotal(L,'kg'),()=>qCompare(L,'kg'),()=>qCompare(L,'kg'),()=>qCompare(L,'kg'),()=>qCompare3(L)]));
